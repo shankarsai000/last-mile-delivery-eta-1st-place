@@ -1,0 +1,7 @@
+# Preserve exact Unix LF line endings across Windows/macOS/Linux so SHA-256 checks stay byte-identical after clone
+*.csv text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.html text eol=lf
