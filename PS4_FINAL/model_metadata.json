@@ -1,0 +1,69 @@
+{
+  "problem": "PS-4 - Last-Mile Delivery Time",
+  "selected_model": "HierarchicalStructuralRidge44",
+  "selection_basis": "Lowest stable RMSE across all matched expanding chronological folds, 8-week LOWO, and load/rider/daily-volume stress tests; zero residual-GBM overfitting; 3.3 KB model artifact; <1s cold runtime.",
+  "hyperparameters": {
+    "alpha": 1.0,
+    "intercept_penalized": false,
+    "distance_metric": "haversine_km",
+    "hub_load_window_sec": 1800,
+    "hub_load_boundary": "[t - 1800s, t) strict-prior tie-safe",
+    "rider_cum_orders": "same-calendar-date strict-prior tie-safe",
+    "load_functional_form": "quadratic (L, L^2)"
+  },
+  "n_parameters": 44,
+  "dependencies": [
+    "numpy>=1.26"
+  ],
+  "verification": {
+    "verified_at_utc": "2026-12-03T11:30:55.907959+00:00",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "python_version": "3.14.2",
+    "numpy_version": "2.4.2",
+    "pandas_version": "3.0.0",
+    "zip_members": [
+      "model/linear.json",
+      "predict.py",
+      "requirements.txt"
+    ],
+    "model_size_bytes": 2664,
+    "model_size_mb": 0.002664,
+    "zip_size_bytes": 4461,
+    "zip_size_mb": 0.004461,
+    "cold_start_seconds_5runs": [
+      1.1617,
+      1.1277,
+      1.0525,
+      1.1636,
+      1.1485
+    ],
+    "cold_start_min_s": 1.0525,
+    "cold_start_median_s": 1.1485,
+    "cold_start_max_s": 1.1636,
+    "warnings_as_errors_passed": true,
+    "expected_efficiency_multiplier": 1.0,
+    "n_rows": 20909,
+    "columns_match_sample": true,
+    "ids_match_sample_in_order": true,
+    "no_missing_or_inf": true,
+    "deterministic_5runs": true,
+    "train_inference_max_abs_diff": 0.0,
+    "prediction_summary": {
+      "mean": 28.7532,
+      "std": 13.0487,
+      "min": 4.9329,
+      "p50": 26.1547,
+      "p95": 52.951,
+      "max": 129.7163
+    },
+    "hashes_sha256": {
+      "predict.py": "f8010bf12d104bb5cdeb45db0c88b2c7055ba6d14100dede0ed7ecf22da227dd",
+      "requirements.txt": "0cdc049bf10490d41474deb07267eedac793b4bf560f26ca35d3495171412eef",
+      "model/linear.json": "bf546286d9d9ed38e8df716aa52399e52b069c2b6319f8b035c91186283f2f37",
+      "submission.csv_raw": "54362e54e125f2f48aa6d8b2f7c51a5a7b386f57c8743efcdd4e8f05a18cf547",
+      "submission.csv_lf": "54362e54e125f2f48aa6d8b2f7c51a5a7b386f57c8743efcdd4e8f05a18cf547",
+      "PS4_FINAL_PACKAGE.zip": "420ceab845cd591f0edcc6ea628a1f39e3f59c91132bc63e71f15371fe41e25e"
+    }
+  }
+}

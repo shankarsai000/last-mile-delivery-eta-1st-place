@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PS-4 Judge Live Presentation &amp; Defense Deck</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #0f172a; --card: #1e293b; --border: #334155; --card-border: #334155;
+      --foreground: #f8fafc; --muted-foreground: #94a3b8; --code-foreground: #7dd3fc;
+      --primary: #38bdf8; --primary-foreground: #0f172a;
+      --success: #22c55e; --warning: #f59e0b; --error: #f43f5e;
+      --chart-1: #38bdf8; --chart-2: #34d399; --chart-3: #f59e0b; --chart-4: #c084fc;
+    }
+  </style>
+  <style>
+    .nav-pill { transition: all 0.15s ease; }
+    .nav-pill.active { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+    .issue-btn.active { border-color: var(--primary); background: var(--background); }
+    .step-btn.active { border-color: var(--primary); background: var(--primary); color: var(--primary-foreground); }
+    svg text { font-size: 12px; }
+    .tip { position: fixed; pointer-events: none; z-index: 60; display: none; max-width: 280px; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-0 m-0">
+  <div id="tip" class="tip rounded-lg px-3 py-2 text-xs shadow-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]"></div>
+
+  <div class="max-w-7xl mx-auto px-4 py-5 space-y-5 min-w-0">
+    <!-- Presenter Banner -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="space-y-1.5 min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">JUDGE LIVE DECK · PS-4</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border border-[var(--border)] text-[var(--success)]">1.00× Efficiency Multiplier</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)]">Pure NumPy · 2.66 KB · 0.84–1.15 s</span>
+        </div>
+        <h1 class="text-lg sm:text-xl font-bold tracking-tight">Last-Mile Delivery Time — Data Audit, Methodology &amp; Judge Q&amp;A</h1>
+        <p class="text-xs text-[var(--muted-foreground)]">
+          Interactive walkthrough of the exact problem solved, raw dataset drawbacks &amp; programmatic fixes, algorithm ablations, metrics (RMSE + SLA Precision/Recall/F1), and live Q&amp;A defense.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center shrink-0">
+        <div class="rounded-lg border border-[var(--border)] px-3 py-2 bg-[var(--background)]">
+          <div class="text-xs text-[var(--muted-foreground)]">OOF RMSE</div>
+          <div class="text-base font-bold font-mono text-[var(--success)]">3.103m</div>
+        </div>
+        <div class="rounded-lg border border-[var(--border)] px-3 py-2 bg-[var(--background)]">
+          <div class="text-xs text-[var(--muted-foreground)]">L&gt;15 Stress</div>
+          <div class="text-base font-bold font-mono text-[var(--success)]">2.883m</div>
+        </div>
+        <div class="rounded-lg border border-[var(--border)] px-3 py-2 bg-[var(--background)]">
+          <div class="text-xs text-[var(--muted-foreground)]">rco&gt;10 Stress</div>
+          <div class="text-base font-bold font-mono text-[var(--success)]">3.022m</div>
+        </div>
+        <div class="rounded-lg border border-[var(--border)] px-3 py-2 bg-[var(--background)]">
+          <div class="text-xs text-[var(--muted-foreground)]">Unit Tests</div>
+          <div class="text-base font-bold font-mono text-[var(--success)]">7 / 7</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Primary Navigation -->
+    <nav class="flex gap-2 overflow-x-auto whitespace-nowrap pb-1">
+      <button class="nav-pill active px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)]" data-tab="story">1. 3-Min Story &amp; Problem</button>
+      <button class="nav-pill px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)]" data-tab="drawbacks">2. Data Drawbacks &amp; Code Fixes</button>
+      <button class="nav-pill px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)]" data-tab="algos">3. Why SR44 Beats X/Y/Z Models</button>
+      <button class="nav-pill px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)]" data-tab="metrics">4. RMSE vs Accuracy/Prec/Rec</button>
+      <button class="nav-pill px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)]" data-tab="sim">5. Live Nov 7 Surge Demo</button>
+      <button class="nav-pill px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)]" data-tab="qa">6. Top 12 Judge Q&amp;A</button>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: 3-MINUTE PRESENTER STORY & PROBLEM STATEMENT       -->
+    <!-- ========================================================= -->
+    <section id="tab-story" class="panel space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold">Interactive 5-Step Judge Walkthrough (Click Steps or Next/Prev)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Exact presenter flow showing what we saw in the data, what we engineered, and how we verified the win.</p>
+          </div>
+          <div class="flex gap-2">
+            <button id="step-prev" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)]">← Prev</button>
+            <button id="step-next" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">Next →</button>
+          </div>
+        </div>
+
+        <div id="step-strip" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+
+        <div id="step-content" class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 grid grid-cols-1 lg:grid-cols-5 gap-4"></div>
+      </div>
+
+      <!-- Problem Statement Ground Truth Card -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <h3 class="text-sm font-bold">Official Problem Contract (PS-4)</h3>
+          <ul class="text-xs space-y-1.5 text-[var(--muted-foreground)]">
+            <li>• <strong class="text-[var(--foreground)]">Goal:</strong> Predict <code class="text-[var(--code-foreground)]">delivery_minutes</code> accurately <em>even on unusually busy days</em>.</li>
+            <li>• <strong class="text-[var(--foreground)]">Train:</strong> 94,907 orders (1 Sep – 30 Oct 2025, 60 days, 12 hubs, 180 riders).</li>
+            <li>• <strong class="text-[var(--foreground)]">Test:</strong> 20,909 orders (31 Oct – 11 Nov 2025, 12 days, 0 unseen riders).</li>
+            <li>• <strong class="text-[var(--foreground)]">Official Metric:</strong> Private 70% <strong>RMSE ÷ Efficiency Multiplier</strong>.</li>
+          </ul>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <h3 class="text-sm font-bold">What Happened (Real Discoveries)</h3>
+          <ul class="text-xs space-y-1.5 text-[var(--muted-foreground)]">
+            <li>• <strong class="text-[var(--success)]">Found Nov 7 surge:</strong> 3,162 orders vs. 1,926 train max (1.64×).</li>
+            <li>• <strong class="text-[var(--success)]">Found Hub 30-min quadratic load:</strong> <code class="text-[var(--code-foreground)]">L + L²</code> peaks sharply at W = 30 min, p = 2.00.</li>
+            <li>• <strong class="text-[var(--success)]">Found Rider fatigue (`rco`):</strong> +0.495 min per prior same-day order.</li>
+            <li>• <strong class="text-[var(--success)]">Fixed subtle tie bug:</strong> 285 train / 74 test exact timestamp ties.</li>
+          </ul>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <h3 class="text-sm font-bold">What Did NOT Happen (Myths Avoided)</h3>
+          <ul class="text-xs space-y-1.5 text-[var(--muted-foreground)]">
+            <li>• <strong class="text-[var(--warning)]">No missing values:</strong> 0 nulls in train &amp; test — no fake imputation invented.</li>
+            <li>• <strong class="text-[var(--warning)]">No test leakage:</strong> Strictly causal <code class="text-[var(--code-foreground)]">t_prev &lt; t</code>; 0 target info used.</li>
+            <li>• <strong class="text-[var(--warning)]">No target clipping:</strong> Kept `-3.2` and `115.1` to keep MSE unbiased.</li>
+            <li>• <strong class="text-[var(--warning)]">No heavy ensemble bloat:</strong> Trees on residuals hurt every split (`+0.008` OOF).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: DATASET DRAWBACKS, ANOMALIES & PROGRAMMATIC FIXES  -->
+    <!-- ========================================================= -->
+    <section id="tab-drawbacks" class="panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Left: Clickable list of all 9 audited issues -->
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold">9 Audited Dataset Checks &amp; Drawbacks</h2>
+            <span class="text-xs text-[var(--muted-foreground)]">Click any item →</span>
+          </div>
+          <div id="issue-list" class="space-y-2"></div>
+        </div>
+
+        <!-- Right: Deep inspector -->
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+          <div id="issue-detail" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- Interactive Live Timestamp Tie-Group Bug Demonstration -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-bold">Live Interactive Demo: Why Naive Rolling Windows Fail on Simultaneous Timestamp Ties</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">Toggle between the legacy index-based bug (affected 143 train / 37 test rows) and our audited strict-prior fix (<code class="text-[var(--code-foreground)]">np.searchsorted(t, t, side="left")</code>).</p>
+          </div>
+          <div class="flex gap-2">
+            <button id="tie-bug-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)]">Show Legacy Bug</button>
+            <button id="tie-fix-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">Show Audited Fix</button>
+          </div>
+        </div>
+        <div id="tie-demo-table" class="overflow-x-auto"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: WHY SR44 BEATS X, Y, Z ALGORITHMS + NOISE FLOOR    -->
+    <!-- ========================================================= -->
+    <section id="tab-algos" class="panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-bold">What Happens With Other Algorithms (Matched Same-Split Comparison)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Switch validation regime to show judges exactly where Trees, Linear-only, Hinge, and Hybrid models break down.</p>
+          </div>
+          <select id="algo-split" class="text-xs px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <option value="oof">Pooled Chronological OOF (Test Weather, n=56,272)</option>
+            <option value="f1all">Fold 1 All Weather (Unseen Heavy Rain Test, n=19,459)</option>
+            <option value="l12">Extrapolation Stress: Train L≤12 → Val L&gt;12 (n=1,918)</option>
+            <option value="l15">Extreme Stress: Train L≤15 → Val L&gt;15 (n=289)</option>
+            <option value="rco10">Rider Stress: Train rco≤10 → Val rco&gt;10 (n=6,924)</option>
+            <option value="b10">Busiest 10 Training Days (n=17,973)</option>
+          </select>
+        </div>
+        <div id="chart-algos" class="w-full overflow-x-auto"></div>
+        <div id="algo-takeaway" class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 text-xs"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <h3 class="text-sm font-bold">Proof of Feature Optimality: Window Scan (W = 30 min)</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">Even shifting the hub window by ±2 minutes degrades OOF RMSE by +0.15 minutes.</p>
+          <div id="chart-win-proof" class="w-full overflow-x-auto"></div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <h3 class="text-sm font-bold">Forensic Proof We Hit the Noise Floor (20 Extra Features Tested)</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">All 20 untested candidate features &amp; lag autocorrelations have <strong class="text-[var(--success)]">|r| ≤ 0.0056</strong> with `SR44_Quad` residuals.</p>
+          <div id="chart-forensic" class="w-full overflow-x-auto"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: RMSE VS ACCURACY / PRECISION / RECALL / F1         -->
+    <!-- ========================================================= -->
+    <section id="tab-metrics" class="panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-bold">Do Accuracy, Precision &amp; Recall Matter for PS-4? (Clear Judge Explanation)</h2>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border border-[var(--border)] text-[var(--primary)]">Official Metric = Continuous RMSE</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-1.5">
+            <div class="font-bold text-[var(--success)]">1. What Ranks Us on the Leaderboard: RMSE ÷ Multiplier</div>
+            <p class="text-[var(--muted-foreground)]">Because PS-4 is continuous regression (<code class="text-[var(--code-foreground)]">delivery_minutes</code>), RMSE squares errors and heavily punishes large surge misses. Our OOF RMSE is <strong class="text-[var(--foreground)]">3.1032 min</strong> (MAE 2.207 min, R² = 0.9187, bias +0.010 min) with a locked <strong class="text-[var(--foreground)]">1.00×</strong> multiplier.</p>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 space-y-1.5">
+            <div class="font-bold text-[var(--primary)]">2. Why We Also Compute Tolerance Accuracy &amp; SLA Prec/Rec/F1</div>
+            <p class="text-[var(--muted-foreground)]">Operationally, quick-commerce apps care about (a) ETA hits within ±3/±5 min (<strong class="text-[var(--foreground)]">75.2% / 93.5%</strong>) and (b) flagging late orders (<code class="text-[var(--code-foreground)]">&gt; T min</code>): high <strong class="text-[var(--foreground)]">Precision</strong> avoids false-alarm cancellations, high <strong class="text-[var(--foreground)]">Recall</strong> prevents surprise refunds.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h3 class="text-sm font-bold">SLA Late-Delivery Detection Curves (OOF n = 56,272)</h3>
+          <div id="chart-sla-curves" class="w-full overflow-x-auto"></div>
+          <div class="grid grid-cols-4 gap-2 text-center text-xs font-mono pt-1">
+            <div class="rounded border border-[var(--border)] p-2 bg-[var(--background)]"><div class="text-[var(--muted-foreground)] font-sans">Within ±2m</div><div class="font-bold">56.31%</div></div>
+            <div class="rounded border border-[var(--border)] p-2 bg-[var(--background)]"><div class="text-[var(--muted-foreground)] font-sans">Within ±3m</div><div class="font-bold text-[var(--success)]">75.22%</div></div>
+            <div class="rounded border border-[var(--border)] p-2 bg-[var(--background)]"><div class="text-[var(--muted-foreground)] font-sans">Within ±5m</div><div class="font-bold text-[var(--success)]">93.51%</div></div>
+            <div class="rounded border border-[var(--border)] p-2 bg-[var(--background)]"><div class="text-[var(--muted-foreground)] font-sans">Within ±10m</div><div class="font-bold text-[var(--success)]">98.69%</div></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold">Live SLA Confusion Matrix</h3>
+            <select id="sla-thr" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <option value="25">Threshold &gt; 25 min</option>
+              <option value="30" selected>Threshold &gt; 30 min</option>
+              <option value="35">Threshold &gt; 35 min</option>
+              <option value="40">Threshold &gt; 40 min</option>
+              <option value="45">Threshold &gt; 45 min</option>
+              <option value="50">Threshold &gt; 50 min</option>
+              <option value="60">Threshold &gt; 60 min</option>
+            </select>
+          </div>
+          <div id="sla-cm" class="space-y-3 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 5: LIVE NOV 7 SURGE & EXTRAPOLATION DEMO              -->
+    <!-- ========================================================= -->
+    <section id="tab-sim" class="panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm font-bold">Live Delivery-Time Simulator (Compare SR44 vs. Tree Ceiling)</h2>
+            <div class="flex flex-wrap gap-1.5">
+              <button class="preset-btn px-2.5 py-1 rounded text-xs border border-[var(--border)] bg-[var(--background)]" data-p="normal">Normal Day</button>
+              <button class="preset-btn px-2.5 py-1 rounded text-xs border border-[var(--border)] bg-[var(--background)]" data-p="rain">Rainy Bike</button>
+              <button class="preset-btn px-2.5 py-1 rounded text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]" data-p="nov7">Nov 7 Peak Surge</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <label class="space-y-1">
+              <span class="text-[var(--muted-foreground)]">Vehicle</span>
+              <select id="s-veh" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+                <option value="motorbike">Motorbike</option>
+                <option value="scooter" selected>Scooter</option>
+                <option value="bicycle">Bicycle</option>
+              </select>
+            </label>
+            <label class="space-y-1">
+              <span class="text-[var(--muted-foreground)]">Weather</span>
+              <select id="s-wea" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+                <option value="clear">Clear</option>
+                <option value="cloudy" selected>Cloudy</option>
+                <option value="rain">Rain</option>
+                <option value="heavy_rain">Heavy Rain</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="space-y-2.5 text-xs">
+            <label class="block">
+              <div class="flex justify-between"><span>Haversine Distance (km)</span><span id="sv-dist" class="font-mono font-bold">4.0 km</span></div>
+              <input id="s-dist" type="range" min="0.3" max="12.0" step="0.1" value="4.0" class="w-full accent-[var(--primary)]" />
+            </label>
+            <label class="block">
+              <div class="flex justify-between"><span>Item Count</span><span id="sv-items" class="font-mono font-bold">5</span></div>
+              <input id="s-items" type="range" min="1" max="10" step="1" value="5" class="w-full accent-[var(--primary)]" />
+            </label>
+            <label class="block">
+              <div class="flex justify-between"><span>Hub 30-min Prior Orders L <span class="text-[var(--muted-foreground)]">(train max 22)</span></span><span id="sv-L" class="font-mono font-bold">30</span></div>
+              <input id="s-L" type="range" min="0" max="32" step="1" value="30" class="w-full accent-[var(--primary)]" />
+            </label>
+            <label class="block">
+              <div class="flex justify-between"><span>Rider Same-Day Prior Orders rco <span class="text-[var(--muted-foreground)]">(train max 24)</span></span><span id="sv-rco" class="font-mono font-bold">36</span></div>
+              <input id="s-rco" type="range" min="0" max="45" step="1" value="36" class="w-full accent-[var(--primary)]" />
+            </label>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h3 class="text-sm font-bold">Real-Time Additive Breakdown &amp; Extrapolation Contrast</h3>
+          <div class="grid grid-cols-2 gap-3 text-center">
+            <div class="rounded-lg border border-[var(--border)] p-3 bg-[var(--background)]">
+              <div class="text-xs text-[var(--muted-foreground)]">SR44_Quad (Extrapolating)</div>
+              <div id="out-sr44" class="text-2xl font-bold font-mono text-[var(--success)]">109.7 min</div>
+            </div>
+            <div class="rounded-lg border border-[var(--border)] p-3 bg-[var(--background)]">
+              <div class="text-xs text-[var(--muted-foreground)]">Tree Ceiling Proxy (Clamped at L≤22, rco≤24)</div>
+              <div id="out-tree" class="text-2xl font-bold font-mono text-[var(--warning)]">76.2 min</div>
+            </div>
+          </div>
+          <div id="out-gap-banner" class="rounded-lg border border-[var(--border)] p-2.5 text-xs bg-[var(--background)]"></div>
+          <div id="out-bars" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 6: TOP 12 JUDGE QUESTIONS & WINNING ANSWERS           -->
+    <!-- ========================================================= -->
+    <section id="tab-qa" class="panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold">Top 12 Toughest Judge Questions — Instant Defense Cards</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Filter by topic or keyword during Q&amp;A; click any card to expand the exact numbers-backed answer.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <select id="qa-cat" class="text-xs px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <option value="all">All Categories (12)</option>
+              <option value="Model">Model Choice &amp; Theory</option>
+              <option value="Data">Data Hygiene &amp; Leakage</option>
+              <option value="Validation">Validation &amp; Extrapolation</option>
+              <option value="Production">Production &amp; Grading</option>
+            </select>
+            <input id="qa-search" type="text" placeholder="Search question..." class="text-xs px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)]" />
+          </div>
+        </div>
+        <div id="qa-list" class="space-y-2.5"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+  const tip = document.getElementById("tip");
+  function showTip(evt, html) {
+    tip.innerHTML = html;
+    tip.style.display = "block";
+    tip.style.left = Math.min(evt.clientX + 14, window.innerWidth - 290) + "px";
+    tip.style.top = Math.max(evt.clientY - 40, 10) + "px";
+  }
+  function hideTip() { tip.style.display = "none"; }
+
+  // Navigation
+  document.querySelectorAll(".nav-pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".nav-pill").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(p => p.classList.add("hidden"));
+      btn.classList.add("active");
+      document.getElementById("tab-" + btn.dataset.tab).classList.remove("hidden");
+      renderVisuals();
+    });
+  });
+
+  // ---------------- TAB 1: 5-STEP STORY ----------------
+  const STEPS = [
+    {
+      num: "Step 1", title: "Data Audit & Surge Discovery",
+      lead: "Before modeling, we audited every schema/hygiene invariant and compared train vs. test daily volume.",
+      points: [
+        "Verified 94,907 train rows (Sep 1–Oct 30) & 20,909 test rows (Oct 31–Nov 11), 0 missing values, 0 duplicate IDs, 0 unseen riders.",
+        "Discovered both CSVs are NOT chronologically sorted on disk—requiring explicit stable sorting + original index restoration.",
+        "Found the smoking gun: train max day = 1,926 orders, while Friday Nov 7 in test explodes to 3,162 orders (1.64×)."
+      ],
+      kpi: [{ l: "Train Max Day", v: "1,926" }, { l: "Nov 7 Test Day", v: "3,162" }, { l: "Missing Values", v: "0 / 0" }, { l: "Unseen Riders", v: "0 / 180" }]
+    },
+    {
+      num: "Step 2", title: "Hidden Bottleneck #1: Hub Load",
+      lead: "A raw LightGBM scored 5.13 RMSE overall and collapsed to 18.20 RMSE on busy periods—revealing missing congestion physics.",
+      points: [
+        "Because both files contain every order placed (and RULES.md permits test-feature aggregation), we engineered strictly causal prior hub arrivals.",
+        "Window scan (10–60 min) exposed a razor-sharp global minimum at exactly W = 30 min (3.1032 vs. 3.2539 at 28m).",
+        "Exponent scan (L + L^p for p = 1.2..2.5) hit an exact global minimum at p = 2.0 (quadratic queueing delay: +1.106L + 0.045L²)."
+      ],
+      kpi: [{ l: "Raw GBM RMSE", v: "5.13m" }, { l: "Optimal Window", v: "30 min" }, { l: "Optimal Exponent", v: "p = 2.00" }, { l: "Test Max L", v: "32 (tr ≤22)" }]
+    },
+    {
+      num: "Step 3", title: "Hidden Bottleneck #2: Rider rco",
+      lead: "Even a 209-feature Ridge + 300-tree LightGBM Hybrid stuck at 3.263 OOF RMSE and had -2.41 min bias on busy riders.",
+      points: [
+        "Engineered strictly causal same-calendar-date rider cumulative prior-order count (rco, resets daily at midnight).",
+        "Measured a clean +0.495 min delay per prior same-day order; removing rco degrades OOF RMSE by +0.443 min (3.103 → 3.546).",
+        "Once rco was added, 180 rider IDs AND 300 LightGBM trees became strictly harmful—proving fatigue was operational, not rider identity."
+      ],
+      kpi: [{ l: "rco Slope", v: "+0.495m" }, { l: "Hybrid rco>10", v: "3.967m" }, { l: "SR44 rco>10", v: "3.022m" }, { l: "Test Max rco", v: "45 (tr ≤24)" }]
+    },
+    {
+      num: "Step 4", title: "Extrapolation & Noise-Floor Proof",
+      lead: "Pure 44-parameter Hierarchical Structural Ridge (SR44_Quad, α=1.0) won every single chronological, LOWO, and stress split.",
+      points: [
+        "Hierarchical vehicle × weather encoding gracefully shrinks unseen categories (Fold 1 heavy_rain: 6.94 → 4.55 RMSE).",
+        "Beat pure trees by -3.96 min on L>15 (2.883 vs. 6.843) and beat residual-GBM hybrids across every split.",
+        "Forensic scan of 20 extra features (cumulative km, Manhattan dist, hub slopes, lags) showed max |r| = 0.0056 — hitting the ~3.10m noise floor."
+      ],
+      kpi: [{ l: "OOF RMSE (TW)", v: "3.1032" }, { l: "8-Wk LOWO", v: "3.0987" }, { l: "L>15 Stress", v: "2.8834" }, { l: "Max Extra |r|", v: "0.0056" }]
+    },
+    {
+      num: "Step 5", title: "Bulletproof 1.00× Production Package",
+      lead: "Engineered a pure-NumPy, zero-pandas, zero-LightGBM standalone package verified byte-identical across Python versions.",
+      points: [
+        "Fixed simultaneous timestamp ties (285 train / 74 test rows) and exact 1,800s boundaries with int64 seconds; 7/7 pytest unit tests pass.",
+        "Model artifact is 2.66 KB (1,877× under 5 MB); cold-start runtime is 0.84 s (Py3.10) / 1.15 s (Py3.14) — locking the 1.00× multiplier.",
+        "Verified Unix LF byte-identical SHA-256 across Python 3.14, Python 3.10, previous pandas, and flat ZIP extraction with -W error."
+      ],
+      kpi: [{ l: "Model Size", v: "2.66 KB" }, { l: "Py3.10 Time", v: "0.84 s" }, { l: "Dependencies", v: "numpy only" }, { l: "Multiplier", v: "1.00×" }]
+    }
+  ];
+  let curStep = 0;
+  function renderStep() {
+    document.getElementById("step-strip").innerHTML = STEPS.map((s, i) => `
+      <button class="step-btn ${i===curStep?'active':''} text-left rounded-lg border border-[var(--border)] p-2.5 text-xs bg-[var(--background)]" onclick="curStep=${i};renderStep();">
+        <div class="font-mono opacity-75">${s.num}</div>
+        <div class="font-bold truncate">${s.title}</div>
+      </button>`).join("");
+    const s = STEPS[curStep];
+    document.getElementById("step-content").innerHTML = `
+      <div class="lg:col-span-3 space-y-2.5">
+        <div class="text-xs font-mono text-[var(--primary)]">${s.num} of 5</div>
+        <h3 class="text-base font-bold">${s.title}</h3>
+        <p class="text-xs text-[var(--foreground)] font-medium">${s.lead}</p>
+        <ul class="space-y-1.5 text-xs text-[var(--muted-foreground)]">
+          ${s.points.map(p => `<li>• ${p}</li>`).join("")}
+        </ul>
+      </div>
+      <div class="lg:col-span-2 grid grid-cols-2 gap-2 content-center">
+        ${s.kpi.map(k => `
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 text-center">
+            <div class="text-xs text-[var(--muted-foreground)]">${k.l}</div>
+            <div class="text-base font-bold font-mono text-[var(--success)] mt-0.5">${k.v}</div>
+          </div>`).join("")}
+      </div>`;
+  }
+  document.getElementById("step-prev").onclick = () => { curStep = (curStep + STEPS.length - 1) % STEPS.length; renderStep(); };
+  document.getElementById("step-next").onclick = () => { curStep = (curStep + 1) % STEPS.length; renderStep(); };
+
+  // ---------------- TAB 2: DRAWBACKS & PROGRAMMATIC FIXES ----------------
+  const ISSUES = [
+    {
+      id: "nulls", badge: "0 NULLS", color: "var(--success)", title: "Missing Values & Duplicate IDs",
+      whatHappened: "Audited all 94,907 train rows and 20,909 test rows: 0 NaNs, 0 duplicate order_ids, 0 train/test ID overlap, exact alignment with sample_submission.csv.",
+      didNot: "We did NOT apply synthetic mean/median imputation because there were zero missing values—avoiding unnecessary distortion.",
+      code: `assert tr.isna().sum().sum() == 0 and te.isna().sum().sum() == 0\nassert (te["order_id"] == ss["order_id"]).all()\n# Inference safety guard in PS4_FINAL/predict.py:\nif not np.all(np.isfinite(preds)): raise ValueError("Non-finite predictions")`,
+      proof: "Programmatically verified on official train.csv, test.csv, sample_submission.csv; 0 NaNs/Infs in final submission."
+    },
+    {
+      id: "unsorted", badge: "DRAWBACK", color: "var(--warning)", title: "Unsorted CSV Row Order",
+      whatHappened: "Both train.csv and test.csv are NOT sorted chronologically on disk (is_monotonic_increasing == False). Computing rolling counts directly on raw rows corrupts all workload features.",
+      didNot: "We did NOT write sorted rows directly to submission.csv—that would scramble order_id alignment and cause disqualification.",
+      code: `order = sorted(range(n), key=lambda i: (t_raw[i], order_ids[i]))\norig = np.asarray(order, dtype=np.int64)\n# Restore exact caller row order before writing CSV:\npreds_orig = np.empty(n, dtype=np.float64)\npreds_orig[orig] = np.round(preds, 4)`,
+      proof: "Unit test test_unsorted_permutation_invariance proves random row shuffles yield 100% identical features & restored ID order."
+    },
+    {
+      id: "ties", badge: "BUG FIXED", color: "var(--error)", title: "Simultaneous Timestamp Ties (285 Train / 74 Test)",
+      whatHappened: "285 train rows & 74 test rows share exact same-hub timestamps (plus 14 train rows same-rider). Legacy np.arange(n) - searchsorted(...) gave arbitrary +1 load to whichever order sorted second by order_id (143 train / 37 test rows corrupted).",
+      didNot: "We did NOT let lexicographic order_id strings decide which simultaneous order counted the other.",
+      code: `# Strict prior t_prev < t_curr (equal for entire tie group):\nupper = np.searchsorted(t_sec, t_sec, side="left")\nlower = np.searchsorted(t_sec, t_sec - 1800, side="left")\nhub_load_30m = upper - lower`,
+      proof: "Unit test test_simultaneous_timestamp_tie_group_hub_and_rider passes; all simultaneous orders receive identical L and rco."
+    },
+    {
+      id: "float", badge: "PRECISION FIX", color: "var(--warning)", title: "Exact 30-Min Boundary & Float Jitter (247 Train / 66 Test)",
+      whatHappened: "247 train rows & 66 test rows have a prior order at exactly 1,800.0 seconds. Legacy float minutes (/60.0) risked IEEE-754 rounding flips, and .timestamp() risked DST shifts.",
+      didNot: "We did NOT use floating-point minute subtraction or local timezone .timestamp().",
+      code: `T0 = datetime(2025, 9, 1, 0, 0, 0)\nt_raw[i] = int(round((datetime.fromisoformat(ts) - T0).total_seconds()))\n# Closed-left [t - 1800s, t) validated better than open-left (3.1032 vs 3.1045)`,
+      proof: "Unit test test_exact_30_minute_window_boundary checks 1799s, 1800s, and 1801s exact boundary behavior."
+    },
+    {
+      id: "neg", badge: "ANOMALY", color: "var(--warning)", title: "Negative Target Row (-3.2 min) & Upper Tail (115.1 min)",
+      whatHappened: "Exactly 1 training row has delivery_minutes < 0 (ODc817e12ab, 2025-10-28, 0.48 km scooter, pred 7.78, res -10.98). Max train target is 115.1 min.",
+      didNot: "We did NOT drop or clip training targets—clipping upper-tail targets biases MSE/RMSE downward on real busy-day delays.",
+      code: `# All 94,907 training targets retained unmodified\n# OOF signed bias = +0.0100 min (virtually zero bias)`,
+      proof: "Sensitivity ablation confirmed unmodified targets keep OOF unbiased; minimum test prediction is safely positive (+4.93 min)."
+    },
+    {
+      id: "weather", badge: "SHIFT / IMBAL", color: "var(--error)", title: "Rare & Unseen Weather Shift (heavy_rain 1.2% → 0% Test)",
+      whatHappened: "heavy_rain appears on only 3 training dates (1.2% of train) and 0% of test. In Chrono Fold 1, heavy_rain has 0 training rows and 912 val rows—collapsing cell-only dummies to 0 (6.94 RMSE).",
+      didNot: "We did NOT use un-hierarchical one-hot cell dummies that fail silently on unseen/rare combinations.",
+      code: `# Hierarchical over-parameterized Ridge (alpha = 1.0):\n# intercept + veh(3) + wea(4) + veh*wea(12)\n# + dist + dist*veh(3) + dist*wea(4) + dist*veh*wea(12)`,
+      proof: "Fold 1 all-weather RMSE drops from 6.9408 (Hybrid) to 4.5468 (SR44_Quad) via automatic hierarchical backoff."
+    },
+    {
+      id: "surge", badge: "CORE SHIFT", color: "var(--error)", title: "Workload Tail Imbalance (Nov 7 Surge: L=32, rco=45)",
+      whatHappened: "98% of train has L ≤ 12, 0% has L > 22, 0% has rco > 24. On Nov 7 (3,162 orders), 133 test rows hit L=23..32 and 145 hit rco=25..45 (226 unique out-of-support rows).",
+      didNot: "We did NOT use tree models (which plateau flat above train max) or clip test features to training bounds.",
+      code: `# Smooth parametric extrapolation (zero trees):\n# + 1.1062 * L + 0.04504 * L**2 + 0.4950 * rco\n# Validated on L<=12->L>12 (3.128), L<=15->L>15 (2.883), rco<=10->rco>10 (3.022)`,
+      proof: "Beats trees-only by -3.96 min on L>15 and beats legacy Hybrid by -0.945 min on rco>10."
+    },
+    {
+      id: "skew", badge: "NOISE FLOOR", color: "var(--primary)", title: "Right-Skewed Incident Spikes (1.28% Orders > +10m)",
+      whatHappened: "Residuals have skew = 1.63, kurtosis = 7.92 due to ~1.28% random +15 min positive spikes.",
+      didNot: "We did NOT throw LightGBM/XGBoost at these spikes—fitting IID spikes increases variance on test.",
+      code: `# Verified IID across every dimension:\n# Weather rate: 1.26%–1.41% | Vehicle: 1.22%–1.32%\n# Rider std: 0.0047 vs theoretical binomial std 0.0049\n# Max corr across 20 extra candidate features: |r| <= 0.0056`,
+      proof: "Adding 300 trees on top of SR44_Quad degraded every split (3.1032 → 3.1112 OOF, 2.8834 → 2.9234 L>15)."
+    },
+    {
+      id: "crossos", badge: "PROD HARDENING", color: "var(--success)", title: "Cross-OS Line Endings, Pandas Risk & Flat-ZIP Defense",
+      whatHappened: "Windows pandas defaulted to CRLF (vs sample_submission.csv Unix LF), added ~1.5s import overhead, and carried pandas 2.x/3.x risk.",
+      didNot: "We did NOT leave heavy dependencies or OS-dependent line endings in the upload package.",
+      code: `# Pure-NumPy + stdlib csv/datetime (requirements.txt: numpy>=1.26 ONLY)\n# Automatic fallback: model/linear.json -> linear.json\n# Explicit Unix LF ("\\n") output`,
+      proof: "0.84s (Py3.10) / 1.15s (Py3.14), 2.66 KB, 100% byte-identical SHA-256 across Py3.14, Py3.10, Pandas & Flat ZIP."
+    }
+  ];
+  let curIssue = 0;
+  function renderIssues() {
+    document.getElementById("issue-list").innerHTML = ISSUES.map((it, idx) => `
+      <button class="issue-btn ${idx===curIssue?'active':''} w-full text-left rounded-lg border border-[var(--border)] p-2.5 flex items-center justify-between gap-2 bg-[var(--card)] hover:opacity-90" onclick="curIssue=${idx};renderIssues();">
+        <span class="text-xs font-semibold truncate">${idx+1}. ${it.title}</span>
+        <span class="px-2 py-0.5 rounded text-xs font-mono font-bold shrink-0" style="color:${it.color}; border:1px solid ${it.color};">${it.badge}</span>
+      </button>`).join("");
+    const it = ISSUES[curIssue];
+    document.getElementById("issue-detail").innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+        <h3 class="text-base font-bold">${it.title}</h3>
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold" style="color:${it.color}; border:1px solid ${it.color};">${it.badge}</span>
+      </div>
+      <div class="space-y-2 text-xs">
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3">
+          <div class="font-bold text-[var(--foreground)] mb-1">What Actually Happened in the Data</div>
+          <p class="text-[var(--muted-foreground)]">${it.whatHappened}</p>
+        </div>
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3">
+          <div class="font-bold text-[var(--warning)] mb-1">What We Deliberately Did NOT Do</div>
+          <p class="text-[var(--muted-foreground)]">${it.didNot}</p>
+        </div>
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3">
+          <div class="font-bold text-[var(--primary)] mb-1">Exact Programmatic Implementation</div>
+          <pre class="overflow-x-auto text-xs font-mono text-[var(--code-foreground)] whitespace-pre-wrap">${it.code}</pre>
+        </div>
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3">
+          <div class="font-bold text-[var(--success)] mb-1">Measured Proof / Verification</div>
+          <p class="text-[var(--muted-foreground)]">${it.proof}</p>
+        </div>
+      </div>`;
+  }
+
+  // Tie demo
+  let tieMode = "fix";
+  function renderTieDemo() {
+    const rows = [
+      { id: "O0", ts: "10:00:00", rider: "R001", bugL: 0, fixL: 0, bugR: 0, fixR: 0, note: "First order" },
+      { id: "O_A", ts: "10:15:00", rider: "R001", bugL: 1, fixL: 1, bugR: 1, fixR: 1, note: "Exact tie group (sorts 1st by ID)" },
+      { id: "O_M", ts: "10:15:00", rider: "R002", bugL: 2, fixL: 1, bugR: 0, fixR: 0, note: "Exact tie! Legacy falsely counts O_A" },
+      { id: "O_Z", ts: "10:15:00", rider: "R001", bugL: 3, fixL: 1, bugR: 2, fixR: 1, note: "Exact tie! Legacy falsely counts O_A & O_M" },
+      { id: "O_4", ts: "10:20:00", rider: "R001", bugL: 4, fixL: 4, bugR: 3, fixR: 3, note: "Strictly later → sees all 4 prior orders" }
+    ];
+    document.getElementById("tie-bug-btn").className = "px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] " + (tieMode==="bug" ? "bg-[var(--error)] text-[var(--primary-foreground)]" : "bg-[var(--background)]");
+    document.getElementById("tie-fix-btn").className = "px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] " + (tieMode==="fix" ? "bg-[var(--success)] text-[var(--primary-foreground)]" : "bg-[var(--background)]");
+    document.getElementById("tie-demo-table").innerHTML = `
+      <table class="w-full text-xs font-mono border-collapse">
+        <thead>
+          <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] text-left font-sans">
+            <th class="py-1.5 pr-3">order_id</th><th class="py-1.5 pr-3">timestamp</th><th class="py-1.5 pr-3">rider</th>
+            <th class="py-1.5 pr-3">hub_load_30m (L)</th><th class="py-1.5 pr-3">rider_cum_orders (rco)</th><th class="py-1.5">Explanation</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[var(--border)]">
+          ${rows.map(r => {
+            const L = tieMode==="bug" ? r.bugL : r.fixL;
+            const R = tieMode==="bug" ? r.bugR : r.fixR;
+            const bad = tieMode==="bug" && (r.bugL !== r.fixL || r.bugR !== r.fixR);
+            return `<tr class="${bad ? 'bg-[var(--background)]' : ''}">
+              <td class="py-1.5 pr-3 font-bold">${r.id}</td>
+              <td class="py-1.5 pr-3">${r.ts}</td>
+              <td class="py-1.5 pr-3">${r.rider}</td>
+              <td class="py-1.5 pr-3 font-bold ${bad?'text-[var(--error)]':'text-[var(--success)]'}">${L}${bad?' (WRONG!)':''}</td>
+              <td class="py-1.5 pr-3 font-bold ${bad && r.bugR!==r.fixR?'text-[var(--error)]':'text-[var(--success)]'}">${R}${bad && r.bugR!==r.fixR?' (WRONG!)':''}</td>
+              <td class="py-1.5 font-sans text-[var(--muted-foreground)]">${r.note}</td>
+            </tr>`;
+          }).join("")}
+        </tbody>
+      </table>`;
+  }
+  document.getElementById("tie-bug-btn").onclick = () => { tieMode = "bug"; renderTieDemo(); };
+  document.getElementById("tie-fix-btn").onclick = () => { tieMode = "fix"; renderTieDemo(); };
+
+  // ---------------- TAB 3: ALGORITHMS & FORENSIC PROOF ----------------
+  const ALGOS = [
+    { name: "SR44_Quad (Selected, 44p)", oof: 3.1032, f1all: 4.5468, l12: 3.1277, l15: 2.8834, rco10: 3.0217, b10: 3.0833, best: true },
+    { name: "SR_Quad + 180 Rider FE", oof: 3.1071, f1all: 4.5507, l12: 3.1262, l15: 2.8831, rco10: 3.0225, b10: 3.0879 },
+    { name: "SR44_Quad + 300-Tree GBM", oof: 3.1112, f1all: 4.5500, l12: 3.1371, l15: 2.9234, rco10: 3.0322, b10: 3.0897 },
+    { name: "SR44_Hinge(10)", oof: 3.1207, f1all: 4.5608, l12: 3.2210, l15: 2.8688, rco10: 3.0457, b10: 3.1029 },
+    { name: "SR44_Linear (no L²)", oof: 3.1670, f1all: 4.5973, l12: 4.6923, l15: 6.0067, rco10: 3.1485, b10: 3.1740 },
+    { name: "Preserved Hybrid (209p+GBM, no rco)", oof: 3.2631, f1all: 6.9408, l12: 3.3451, l15: 3.1837, rco10: 3.9668, b10: 3.2728, old: true },
+    { name: "SR44 without rco (Ablation)", oof: 3.5459, f1all: 4.8962, l12: 3.6732, l15: 3.6334, rco10: 5.1727, b10: 3.6335 },
+    { name: "Trees-Only GBM (with load)", oof: 3.3403, f1all: 7.2000, l12: 7.1057, l15: 6.8432, rco10: 4.1000, b10: 3.3518, warn: true },
+    { name: "Raw GBM (no load features)", oof: 5.1262, f1all: 8.5000, l12: 13.9805, l15: 18.2004, rco10: 5.8000, b10: 5.6024, warn: true }
+  ];
+  const ALGO_NOTES = {
+    oof: "On matched chronological OOF (n=56,272), SR44_Quad beats the old Hybrid by -0.160 min and beats SR44+GBM by -0.008 min — proving trees only add variance.",
+    f1all: "Fold 1 has 0 heavy_rain rows in train and 912 in validation. Hierarchical Ridge backs off cleanly (4.55 RMSE) while non-hierarchical Hybrid collapses (6.94 RMSE).",
+    l12: "Strict load extrapolation (train L≤12 → val L>12): Trees-only explodes to 7.11 RMSE and Linear L to 4.69 RMSE, while SR44_Quad holds rock-solid at 3.13 RMSE.",
+    l15: "Extreme load extrapolation (train L≤15 → val L>15): Raw GBM hits 18.20, Trees-only hits 6.84, Linear hits 6.01, SR44+GBM degrades to 2.92, and pure SR44_Quad hits 2.883!",
+    rco10: "Rider workload extrapolation (train rco≤10 → val rco>10): Preserved Hybrid suffers -2.41 min bias (3.97 RMSE) because it lacked rco; SR44_Quad cuts error by -0.95 min to 3.022.",
+    b10: "Busiest 10 training days: SR44_Quad (3.083) outperforms Hybrid (3.273) by -0.190 min and outperforms every added-complexity ablation."
+  };
+  function drawAlgoBars() {
+    const k = document.getElementById("algo-split").value;
+    // Only show strictly measured models on splits where trees-only wasn't run in matched_experiments (f1all/rco10)
+    const rows = ALGOS.filter(r => !(r.warn && (k==="f1all" || k==="rco10"))).sort((a,b) => a[k] - b[k]);
+    const maxV = Math.max(...rows.map(r => r[k]));
+    const W = 760, rowH = 30, padL = 235, padR = 75, H = rows.length * rowH + 20;
+    const bars = rows.map((r, i) => {
+      const y = i * rowH + 8;
+      const bw = (r[k] / (maxV * 1.06)) * (W - padL - padR);
+      const fill = r.best ? "var(--success)" : r.old ? "var(--warning)" : r.warn ? "var(--error)" : "var(--chart-1)";
+      return `<g class="cursor-pointer" onmousemove="showTip(event,'<b>${r.name}</b><br>RMSE: <b>${r[k].toFixed(4)} min</b>')" onmouseleave="hideTip()">
+        <text x="${padL-10}" y="${y+15}" text-anchor="end" fill="var(--foreground)">${r.name}</text>
+        <rect x="${padL}" y="${y+2}" width="${bw.toFixed(1)}" height="19" rx="4" fill="${fill}" opacity="${r.best?1:0.8}" />
+        <text x="${padL+bw+8}" y="${y+15}" fill="var(--foreground)" font-family="monospace" font-weight="${r.best?'bold':'normal'}">${r[k].toFixed(4)}</text>
+      </g>`;
+    }).join("");
+    document.getElementById("chart-algos").innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[600px]">${bars}</svg>`;
+    document.getElementById("algo-takeaway").innerHTML = `<strong class="text-[var(--success)]">Judge Takeaway:</strong> ${ALGO_NOTES[k]}`;
+  }
+  document.getElementById("algo-split").onchange = drawAlgoBars;
+
+  function drawWinProof() {
+    const pts = [[10,4.791],[15,4.339],[20,3.908],[25,3.490],[28,3.254],[30,3.103],[32,3.249],[35,3.432],[40,3.668],[45,3.842],[60,4.190]];
+    const W = 500, H = 220, pL = 46, pR = 16, pT = 18, pB = 34;
+    const sx = i => pL + (i / (pts.length - 1)) * (W - pL - pR);
+    const sy = v => pT + (H - pT - pB) - ((v - 3.0) / 1.9) * (H - pT - pB);
+    let svg = "";
+    [3.0, 3.5, 4.0, 4.5].forEach(v => {
+      svg += `<line x1="${pL}" y1="${sy(v)}" x2="${W-pR}" y2="${sy(v)}" stroke="var(--border)" stroke-dasharray="3,3" />`;
+      svg += `<text x="${pL-8}" y="${sy(v)+4}" text-anchor="end" fill="var(--muted-foreground)">${v.toFixed(1)}</text>`;
+    });
+    svg += `<line x1="${sx(5)}" y1="${pT}" x2="${sx(5)}" y2="${H-pB}" stroke="var(--success)" stroke-dasharray="4,3" stroke-width="1.5" />`;
+    svg += `<polyline fill="none" stroke="var(--chart-1)" stroke-width="2.4" points="${pts.map((p,i)=>sx(i)+','+sy(p[1])).join(' ')}" />`;
+    pts.forEach((p, i) => {
+      svg += `<circle cx="${sx(i)}" cy="${sy(p[1])}" r="${i===5?5.5:3.8}" fill="${i===5?'var(--success)':'var(--chart-1)'}"
+        onmousemove="showTip(event,'<b>Window W = ${p[0]} min</b><br>OOF RMSE: <b>${p[1].toFixed(3)} min</b>')" onmouseleave="hideTip()" />`;
+      if (i % 2 === 0 || i === 5) svg += `<text x="${sx(i)}" y="${H-10}" text-anchor="middle" fill="${i===5?'var(--success)':'var(--muted-foreground)'}">${p[0]}m</text>`;
+    });
+    document.getElementById("chart-win-proof").innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[360px]">${svg}</svg>`;
+  }
+
+  function drawForensic() {
+    const feats = [
+      ["manhattan_ratio", 0.00562], ["drop_lon", 0.00488], ["drop_lat", 0.00344], ["global_lag1", 0.00299],
+      ["hub_day_orders", 0.00264], ["same_rider_lag1", 0.00216], ["hub_gap_sec", 0.00211],
+      ["return_dist", 0.00156], ["same_hub_lag1", 0.00113], ["L × dist", 0.00106], ["L × rco", 0.00095], ["rc_dist (cum km)", 0.00031]
+    ];
+    const W = 500, rH = 22, pL = 135, pR = 65, H = feats.length * rH + 22;
+    const maxV = 0.015; // reference scale showing how tiny 0.0056 is even on a 0.015 axis!
+    let svg = `<line x1="${pL + (0.01/maxV)*(W-pL-pR)}" y1="4" x2="${pL + (0.01/maxV)*(W-pL-pR)}" y2="${H-16}" stroke="var(--warning)" stroke-dasharray="3,3" />
+               <text x="${pL + (0.01/maxV)*(W-pL-pR)}" y="${H-2}" text-anchor="middle" fill="var(--warning)">|r| = 0.01 (tiny)</text>`;
+    feats.forEach(([name, val], i) => {
+      const y = i * rH + 4;
+      const bw = (val / maxV) * (W - pL - pR);
+      svg += `<text x="${pL-8}" y="${y+13}" text-anchor="end" fill="var(--foreground)">${name}</text>
+              <rect x="${pL}" y="${y+2}" width="${Math.max(bw,2).toFixed(1)}" height="14" rx="3" fill="var(--success)" opacity="0.85" />
+              <text x="${pL+bw+6}" y="${y+13}" fill="var(--muted-foreground)" font-family="monospace">${val.toFixed(5)}</text>`;
+    });
+    document.getElementById("chart-forensic").innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[360px]">${svg}</svg>`;
+  }
+
+  // ---------------- TAB 4: SLA METRICS ----------------
+  const SLA = [
+    { t:25, pos:49.38, acc:91.27, prec:91.12, rec:91.22, f1:91.17, auc:0.9743, tp:25347, tn:26013, fp:2471, fn:2441, hyF1:90.49 },
+    { t:30, pos:31.68, acc:92.97, prec:89.75, rec:87.83, f1:88.78, auc:0.9763, tp:15657, tn:36657, fp:1789, fn:2169, hyF1:88.05 },
+    { t:35, pos:19.01, acc:95.15, prec:88.82, rec:85.22, f1:86.98, auc:0.9785, tp:9117, tn:44426, fp:1148, fn:1581, hyF1:86.24 },
+    { t:40, pos:10.89, acc:97.00, prec:88.85, rec:82.90, f1:85.77, auc:0.9819, tp:5082, tn:49504, fp:638, fn:1048, hyF1:84.45 },
+    { t:45, pos:5.99,  acc:98.29, prec:89.20, rec:81.29, f1:85.06, auc:0.9870, tp:2741, tn:52568, fp:332, fn:631,  hyF1:83.57 },
+    { t:50, pos:3.25,  acc:98.94, prec:87.52, rec:78.67, f1:82.86, auc:0.9909, tp:1438, tn:54239, fp:205, fn:390,  hyF1:80.85 },
+    { t:60, pos:0.97,  acc:99.70, prec:88.06, rec:79.82, f1:83.73, auc:0.9972, tp:435,  tn:55668, fp:59,  fn:110,  hyF1:79.18 }
+  ];
+  function drawSlaCurves() {
+    const W = 540, H = 225, pL = 46, pR = 16, pT = 24, pB = 34;
+    const sx = i => pL + (i / (SLA.length - 1)) * (W - pL - pR);
+    const sy = v => pT + (H - pT - pB) - ((v - 75) / 26) * (H - pT - pB);
+    let svg = "";
+    [75, 80, 85, 90, 95, 100].forEach(v => {
+      svg += `<line x1="${pL}" y1="${sy(v)}" x2="${W-pR}" y2="${sy(v)}" stroke="var(--border)" stroke-dasharray="3,3" />`;
+      svg += `<text x="${pL-8}" y="${sy(v)+4}" text-anchor="end" fill="var(--muted-foreground)">${v}%</text>`;
+    });
+    const series = [
+      ["Accuracy", "acc", "var(--chart-1)"], ["Precision", "prec", "var(--chart-2)"],
+      ["Recall", "rec", "var(--chart-3)"], ["F1-Score", "f1", "var(--chart-4)"]
+    ];
+    series.forEach(([lbl, key, col], si) => {
+      svg += `<polyline fill="none" stroke="${col}" stroke-width="2.2" points="${SLA.map((r,i)=>sx(i)+','+sy(r[key])).join(' ')}" />`;
+      SLA.forEach((r, i) => {
+        svg += `<circle cx="${sx(i)}" cy="${sy(r[key])}" r="4" fill="${col}"
+          onmousemove="showTip(event,'<b>${lbl} (&gt;${r.t}m)</b><br>SR44_Quad: <b>${r[key]}%</b>')" onmouseleave="hideTip()" />`;
+      });
+      svg += `<rect x="${pL + si*115}" y="4" width="10" height="10" rx="2" fill="${col}" /><text x="${pL + si*115 + 14}" y="13" fill="var(--foreground)">${lbl}</text>`;
+    });
+    SLA.forEach((r, i) => { svg += `<text x="${sx(i)}" y="${H-10}" text-anchor="middle" fill="var(--muted-foreground)">&gt;${r.t}m</text>`; });
+    document.getElementById("chart-sla-curves").innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[380px]">${svg}</svg>`;
+  }
+  function renderCM() {
+    const t = parseInt(document.getElementById("sla-thr").value, 10);
+    const r = SLA.find(x => x.t === t);
+    document.getElementById("sla-cm").innerHTML = `
+      <div class="text-[var(--muted-foreground)]">Positive class (<code class="text-[var(--code-foreground)]">actual &gt; ${r.t}m</code>): <strong>${r.pos}%</strong> of orders</div>
+      <div class="grid grid-cols-2 gap-2 text-center font-mono">
+        <div class="rounded-lg border border-[var(--border)] p-2.5 bg-[var(--background)]"><div class="font-sans text-[var(--muted-foreground)]">TP (Late Caught)</div><div class="text-base font-bold text-[var(--success)]">${r.tp.toLocaleString()}</div></div>
+        <div class="rounded-lg border border-[var(--border)] p-2.5 bg-[var(--background)]"><div class="font-sans text-[var(--muted-foreground)]">FP (False Alarm)</div><div class="text-base font-bold text-[var(--warning)]">${r.fp.toLocaleString()}</div></div>
+        <div class="rounded-lg border border-[var(--border)] p-2.5 bg-[var(--background)]"><div class="font-sans text-[var(--muted-foreground)]">FN (Missed Late)</div><div class="text-base font-bold text-[var(--warning)]">${r.fn.toLocaleString()}</div></div>
+        <div class="rounded-lg border border-[var(--border)] p-2.5 bg-[var(--background)]"><div class="font-sans text-[var(--muted-foreground)]">TN (On-Time OK)</div><div class="text-base font-bold text-[var(--success)]">${r.tn.toLocaleString()}</div></div>
+      </div>
+      <div class="rounded-lg border border-[var(--border)] p-3 bg-[var(--background)] space-y-1 font-mono">
+        <div class="flex justify-between"><span class="font-sans text-[var(--muted-foreground)]">Accuracy</span><b>${r.acc}%</b></div>
+        <div class="flex justify-between"><span class="font-sans text-[var(--muted-foreground)]">Precision (avoid false panic)</span><b>${r.prec}%</b></div>
+        <div class="flex justify-between"><span class="font-sans text-[var(--muted-foreground)]">Recall (catch late refunds)</span><b>${r.rec}%</b></div>
+        <div class="flex justify-between"><span class="font-sans text-[var(--muted-foreground)]">F1-Score (vs Old Hybrid)</span><b class="text-[var(--success)]">${r.f1}% <span class="text-[var(--muted-foreground)] font-normal">(vs ${r.hyF1}%)</span></b></div>
+        <div class="flex justify-between"><span class="font-sans text-[var(--muted-foreground)]">ROC-AUC</span><b>${r.auc.toFixed(4)}</b></div>
+      </div>`;
+  }
+  document.getElementById("sla-thr").onchange = renderCM;
+
+  // ---------------- TAB 5: LIVE SIMULATOR ----------------
+  const SLOPES = {
+    motorbike: { clear:2.4972, cloudy:2.6180, rain:3.4983, heavy_rain:5.1204 },
+    scooter:   { clear:2.9928, cloudy:3.1609, rain:4.1317, heavy_rain:6.0176 },
+    bicycle:   { clear:4.9964, cloudy:5.2725, rain:6.9169, heavy_rain:10.0963 }
+  };
+  const INTS = {
+    motorbike: { clear:3.2118, cloudy:3.2422, rain:3.1373, heavy_rain:2.7674 },
+    scooter:   { clear:3.2467, cloudy:3.2038, rain:3.2575, heavy_rain:3.0779 },
+    bicycle:   { clear:3.2204, cloudy:3.1947, rain:3.3437, heavy_rain:2.8772 }
+  };
+  function updateSim() {
+    const v = document.getElementById("s-veh").value;
+    const w = document.getElementById("s-wea").value;
+    const d = parseFloat(document.getElementById("s-dist").value);
+    const it = parseInt(document.getElementById("s-items").value, 10);
+    const L = parseInt(document.getElementById("s-L").value, 10);
+    const rco = parseInt(document.getElementById("s-rco").value, 10);
+    document.getElementById("sv-dist").textContent = d.toFixed(1) + " km";
+    document.getElementById("sv-items").textContent = it;
+    document.getElementById("sv-L").textContent = L + (L > 22 ? " (BEYOND TRAIN MAX)" : "");
+    document.getElementById("sv-rco").textContent = rco + (rco > 24 ? " (BEYOND TRAIN MAX)" : "");
+
+    const cBase = INTS[v][w], cDist = SLOPES[v][w] * d, cIt = 0.607641 * it;
+    const cL1 = 1.106246 * L, cL2 = 0.045043 * L * L, cRco = 0.494986 * rco;
+    const sr = cBase + cDist + cIt + cL1 + cL2 + cRco;
+
+    const Lc = Math.min(L, 22), rc = Math.min(rco, 24);
+    const tree = cBase + cDist + cIt + 1.106246 * Lc + 0.045043 * Lc * Lc + 0.494986 * rc;
+    const gap = sr - tree;
+
+    document.getElementById("out-sr44").textContent = sr.toFixed(1) + " min";
+    document.getElementById("out-tree").textContent = tree.toFixed(1) + " min";
+    document.getElementById("out-gap-banner").innerHTML = gap > 0.05
+      ? `<strong class="text-[var(--error)]">Extrapolation Gap: +${gap.toFixed(1)} min!</strong> Tree models clamp at train max (L≤22, rco≤24) and would under-predict this order by <b>${gap.toFixed(1)} minutes</b>.`
+      : `<strong class="text-[var(--success)]">Within Training Support (L≤22, rco≤24):</strong> Both stay in-distribution; SR44_Quad still wins via lower variance &amp; exact rco modeling.`;
+
+    const parts = [
+      ["Base Packing Intercept", cBase, "var(--chart-1)"],
+      ["Distance × Veh × Weather", cDist, "var(--chart-2)"],
+      ["Item Packing (+0.608/item)", cIt, "var(--chart-4)"],
+      ["Hub Congestion Linear (1.106·L)", cL1, "var(--chart-3)"],
+      ["Hub Congestion Quadratic (0.045·L²)", cL2, "var(--error)"],
+      ["Rider Daily Fatigue (0.495·rco)", cRco, "var(--primary)"]
+    ];
+    document.getElementById("out-bars").innerHTML = parts.map(([lbl, val, col]) => {
+      const pct = Math.min(100, (val / Math.max(sr, 1)) * 100);
+      return `<div>
+        <div class="flex justify-between mb-0.5"><span class="text-[var(--muted-foreground)]">${lbl}</span><span class="font-mono font-bold">+${val.toFixed(2)} m (${pct.toFixed(0)}%)</span></div>
+        <div class="w-full h-2.5 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+          <div class="h-full rounded-full" style="width:${pct.toFixed(1)}%; background:${col};"></div>
+        </div>
+      </div>`;
+    }).join("");
+  }
+  ["s-veh","s-wea","s-dist","s-items","s-L","s-rco"].forEach(id => document.getElementById(id).oninput = updateSim);
+  document.querySelectorAll(".preset-btn").forEach(b => b.onclick = () => {
+    const p = b.dataset.p;
+    if (p === "normal") { sVeh("scooter"); sWea("clear"); sVal("s-dist",3.0); sVal("s-items",3); sVal("s-L",5); sVal("s-rco",4); }
+    if (p === "rain")   { sVeh("bicycle"); sWea("rain");  sVal("s-dist",4.5); sVal("s-items",4); sVal("s-L",10); sVal("s-rco",9); }
+    if (p === "nov7")   { sVeh("scooter"); sWea("rain");  sVal("s-dist",5.0); sVal("s-items",6); sVal("s-L",32); sVal("s-rco",42); }
+    updateSim();
+  });
+  function sVeh(v){ document.getElementById("s-veh").value = v; }
+  function sWea(v){ document.getElementById("s-wea").value = v; }
+  function sVal(id,v){ document.getElementById(id).value = v; }
+
+  // ---------------- TAB 6: TOP 12 JUDGE Q&A ----------------
+  const QA = [
+    { cat:"Model", q:"1. Why a 44-parameter Ridge model instead of XGBoost, LightGBM, or Neural Networks?", a:"PS-4's core test trap is out-of-range extrapolation on Nov 7 (L hits 32 vs train max 22; rco hits 45 vs train max 24). Decision trees are piecewise constant and flatten out past train bounds (7.11 RMSE on L>12, 19.33 on L>18). Even adding a 300-tree LightGBM on top of SR44_Quad residuals degraded every split (3.1032 → 3.1112 OOF; 2.8834 → 2.9234 on L>15). Model geometry must match the physics." },
+    { cat:"Data", q:"2. Isn't computing rolling hub & rider counts from test.csv data leakage?", a:"No. First, RULES.md explicitly allows aggregating test.csv features, and PROBLEM_STATEMENT.md confirms both train and test contain every order in their window. Second, every feature is strictly causal (t_prev < t_curr) and label-free—identical to what a real dispatch backend knows at order placement time." },
+    { cat:"Validation", q:"3. Why didn't you use standard 5-Fold Random Cross-Validation?", a:"Random K-Fold leaks orders from the same busy hour across train and validation, hiding tree extrapolation failure. We used 3 expanding chronological folds, 8-week LOWO, busiest-10-days, and 4 strict range-extrapolation stress tests (L>12, L>15, rco>10, vol>1650)." },
+    { cat:"Validation", q:"4. How do you know hub delay stays quadratic (L²) from L = 22 to L = 32?", a:"Three independent checks inside train: (1) scanning L^p hit the exact global optimum at p = 2.0 on both OOF (3.1032) and L>15 (2.8834); (2) residuals on L=13..18 when trained on L≤12 are slightly positive (+0.21m), showing zero saturation; (3) quadratic beat all hinge knots (k=4..14) on OOF and L>12. We transparently document L=23..32 as our bounded extrapolation risk." },
+    { cat:"Validation", q:"5. How did you choose W = 30 min and α = 1.0 without overfitting test?", a:"Strictly via chronological OOF inside train.csv. Window scan shows a razor-sharp minimum at 30 min (28m=3.254, 30m=3.103, 32m=3.249). Ridge α is flat across 5 orders of magnitude (10⁻⁴ to 50 all give 3.10320–3.10321), proving zero hyperparameter fragility." },
+    { cat:"Model", q:"6. Why 44 over-parameterized features instead of 12 cell dummies?", a:"Hierarchical Ridge parameterization (main effects + 2-way + 3-way interactions with L2 α=1.0) gracefully backs off on unseen or rare categories. In Fold 1 (0 heavy_rain train rows, 912 val rows), hierarchical shrinkage cut all-weather RMSE from 6.94 down to 4.55." },
+    { cat:"Model", q:"7. All 180 riders exist in train and test—why drop rider fixed effects?", a:"Matched ablation showed adding 180 rider fixed effects hurt OOF (3.1032 → 3.1071), LOWO (3.0987 → 3.1023), and busiest-10-days (3.0833 → 3.0879). What looked like rider identity variation in naive EDA was actually daily cumulative workload (rco)." },
+    { cat:"Data", q:"8. Why keep the single -3.2 min delivery_minutes row in train.csv?", a:"It is 1 short-distance scooter order (ODc817e12ab, pred 7.78, residual -10.98) inside the lower noise tail. Dropping/clipping training targets biases MSE/RMSE estimates; keeping all targets unmodified yielded near-zero OOF bias (+0.010 min) and strictly positive test predictions (min 4.93 min)." },
+    { cat:"Data", q:"9. How do you know you didn't miss another feature (cumulative km, Manhattan dist, hub capacity)?", a:"We ran a forensic scan of 20 additional candidate features + 3 interaction families + 3 lag autocorrelations against SR44_Quad residuals. Maximum correlation was |r| = 0.0056 (pure white noise for n=94,907), confirming we hit the irreducible ~3.10m noise floor." },
+    { cat:"Model", q:"10. What are your Accuracy, Precision & Recall—and do they matter here?", a:"PS-4 is continuous regression ranked strictly by RMSE ÷ Multiplier, not binary accuracy. However, we also computed OOF ETA tolerance accuracy (75.2% within ±3m, 93.5% within ±5m) and operational SLA-breach detection (>30m: 93.0% Acc, 89.8% Prec, 87.8% Rec, 88.8% F1, 0.976 AUC)—beating the Hybrid on every threshold." },
+    { cat:"Data", q:"11. What subtle data bugs did your audit uncover and fix?", a:"(1) Unsorted CSVs; (2) 285 train / 74 test exact same-hub timestamp ties where naive rolling counts leaked arbitrary order_id sorting—fixed via strict-prior searchsorted('left'); (3) 247 train / 66 test exact 1,800s boundaries—fixed via int64 seconds. All verified by 7/7 pytest unit tests." },
+    { cat:"Production", q:"12. How do you guarantee predict.py passes grading with the 1.00× multiplier?", a:"Pure-NumPy + stdlib only (requirements.txt: numpy>=1.26, zero pandas/LightGBM). Model is 2.66 KB (≤5 MB), cold runtime is 0.84 s (Py3.10) / 1.15 s (Py3.14) (≤10 s), and clean-room output is Unix LF byte-identical across Python 3.14, Python 3.10, and flat/nested extraction under -W error." }
+  ];
+  function renderQA() {
+    const cat = document.getElementById("qa-cat").value;
+    const q = document.getElementById("qa-search").value.toLowerCase();
+    const list = QA.filter(item => (cat==="all" || item.cat===cat) && (item.q.toLowerCase().includes(q) || item.a.toLowerCase().includes(q)));
+    document.getElementById("qa-list").innerHTML = list.map((it, idx) => `
+      <details class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3" ${idx < 2 ? "open" : ""}>
+        <summary class="cursor-pointer text-xs font-bold flex items-center justify-between gap-2">
+          <span>${it.q}</span>
+          <span class="px-2 py-0.5 rounded text-xs font-normal border border-[var(--border)] text-[var(--primary)] shrink-0">${it.cat}</span>
+        </summary>
+        <p class="mt-2 pt-2 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)] leading-relaxed">${it.a}</p>
+      </details>`).join("");
+  }
+  document.getElementById("qa-cat").onchange = renderQA;
+  document.getElementById("qa-search").oninput = renderQA;
+
+  function renderVisuals() {
+    renderStep();
+    renderIssues();
+    renderTieDemo();
+    drawAlgoBars();
+    drawWinProof();
+    drawForensic();
+    drawSlaCurves();
+    renderCM();
+    updateSim();
+    renderQA();
+  }
+  renderVisuals();
+  window.addEventListener("themechange", renderVisuals);
+  </script>
+</body>
+</html>

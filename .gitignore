@@ -1,0 +1,15 @@
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+.venv_*/
+venv/
+env/
+
+# Temporary scratch / OS files
+work/
+_tmp/
+.DS_Store
+Thumbs.db
